@@ -11,8 +11,8 @@ Every preset in this pack has been validated through the `l-viz` WebGPU compilat
 | Format | Directory | Count | Description |
 | :--- | :--- | :--- | :--- |
 | **MilkDrop** | [`milkdrop/`](milkdrop/) | **9,288** | Classic and community Winamp / projectM MilkDrop presets (`.milk`) with per-frame, per-pixel, custom shapes, custom waves, and HLSL warp/composite shaders |
-| **ISF** | [`isf/`](isf/) | **322** | Interactive Shader Format visualizers (`.fs`) with metadata, multi-pass buffers, and audio-reactive uniforms |
-| **Shadertoy** | [`shadertoy/`](shadertoy/) | **321** | Curated Shadertoy GLSL presets (`.json`) supporting multi-pass buffer chains (Buffers A–D), audio inputs, and texture channels |
+| **ISF** | [`isf/`](isf/) | **322** | Interactive Shader Format visualizers as `.zip` archives (`.fs` + optional `.vs` and assets) with metadata, multi-pass buffers, and audio-reactive uniforms |
+| **Shadertoy** | [`shadertoy/`](shadertoy/) | **321** | Curated Shadertoy GLSL presets as `.zip` archives (`.json` + media) supporting multi-pass buffer chains (Buffers A–D), audio inputs, and texture channels |
 
 **Total verified presets:** **9,931**
 
@@ -45,6 +45,8 @@ All presets in this pack are tested to ensure:
 - **WGSL Transpilation**: HLSL, GLSL, and EEL2 equations are transpiled to WebGPU Shading Language (WGSL) via `l-viz`.
 - **Naga Validation**: 100% strict WGSL validation without shader compilation errors.
 - **Render Contract Adherence**: Full compatibility with the frozen render contract binding layout (audio FFT uniforms, feedback textures, multi-pass channels, and dynamic geometry streams).
+
+Regression baselines and a content manifest live in [`validation/`](validation/) — see [validation/README.md](validation/README.md) for the baseline schema, regeneration commands, and the promote-from-debugging diff policy. Verify pack integrity with `sha256sum -c validation/manifest.sha256`.
 
 ---
 

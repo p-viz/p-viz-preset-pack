@@ -1,0 +1,10 @@
+{
+  "blocks_total": 64272,
+  "blocks_transpiled": 64272,
+  "blocks_validated": 64272,
+  "e2e_ok": 9288,
+  "failed_files": [],
+  "failures_by_kind": {},
+  "parse_ok": 9288,
+  "total": 9288
+}
