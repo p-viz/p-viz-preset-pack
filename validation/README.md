@@ -7,8 +7,8 @@ reports (CPU-side parse → transpile → naga validation; no GPU required).
 
 | File | Scope | Expected state |
 |---|---|---|
-| `milkdrop-baseline.json` | `milkdrop/` (9,288 presets) | 100% `e2e_ok`, empty `failed_files` |
-| `milkdrop-debugging-baseline.json` | known-failing MilkDrop corpus held in `l-viz/shaders/milkdrop/debugging` (514 presets) | `failed_files` lists every preset not yet compatible |
+| `milkdrop-baseline.json` | `milkdrop/` (9,323 presets) | 100% `e2e_ok`, empty `failed_files` |
+| `milkdrop-debugging-baseline.json` | known-failing MilkDrop corpus held in `l-viz/shaders/milkdrop/debugging` (479 presets) | `failed_files` lists every preset not yet compatible |
 
 The ISF and Shadertoy collections are zip archives; batch them with the
 regression fixtures in `l-viz/shaders/{isf,shadertoy}/test-shaders` until the
