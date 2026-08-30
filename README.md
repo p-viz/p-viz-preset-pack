@@ -10,11 +10,11 @@ Every preset in this pack has been validated through the `l-viz` WebGPU compilat
 
 | Format | Directory | Count | Description |
 | :--- | :--- | :--- | :--- |
-| **MilkDrop** | [`milkdrop/`](milkdrop/) | **9,323** | Classic and community Winamp / projectM MilkDrop presets (`.milk`) with per-frame, per-pixel, custom shapes, custom waves, and HLSL warp/composite shaders |
+| **MilkDrop** | [`milkdrop/`](milkdrop/) | **9,396** | Classic and community Winamp / projectM MilkDrop presets (`.milk`) with per-frame, per-pixel, custom shapes, custom waves, and HLSL warp/composite shaders |
 | **ISF** | [`isf/`](isf/) | **322** | Interactive Shader Format visualizers as `.zip` archives (`.fs` + optional `.vs` and assets) with metadata, multi-pass buffers, and audio-reactive uniforms |
 | **Shadertoy** | [`shadertoy/`](shadertoy/) | **321** | Curated Shadertoy GLSL presets as `.zip` archives (`.json` + media) supporting multi-pass buffer chains (Buffers A–D), audio inputs, and texture channels |
 
-**Total verified presets:** **9,966**
+**Total verified presets:** **10,039**
 
 ---
 
