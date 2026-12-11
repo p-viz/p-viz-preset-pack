@@ -7,9 +7,9 @@ reports (CPU-side parse → transpile → naga validation; no GPU required).
 
 | File | Scope | Expected state |
 |---|---|---|
-| `milkdrop-baseline.json` | `milkdrop/` (9,802 presets) | 100% `e2e_ok`, empty `failed_files` |
-| `isf-baseline.json` | `isf/` (322 zip archives) | 100% parse/codegen/naga, empty `failed` |
-| `shadertoy-baseline.json` | `shadertoy/` (321 zip archives) | 100% parse/codegen/naga, empty `failed` |
+| `milkdrop-baseline.json` | `milkdrop/` (9,713 presets) | 100% `e2e_ok`, empty `failed_files` |
+| `isf-baseline.json` | `isf/` (395 zip archives) | 100% parse/codegen/naga, empty `failed` |
+| `shadertoy-baseline.json` | `shadertoy/` (351 zip archives) | 100% parse/codegen/naga, empty `failed` |
 
 ISF and Shadertoy collections are zip archives; the `l-viz-cli`
 `isf-report` / `shadertoy-report` commands read them directly (first
@@ -36,9 +36,28 @@ Re-run a report over `milkdrop/` and diff against `milkdrop-baseline.json`
   `l-viz` before the preset enters the pack).
 ## Manifest
 
-`manifest.sha256` pins every preset file (sha256sum format; excludes `validation/`).
-Verify with `sha256sum -c validation/manifest.sha256`, regenerate with:
+`manifest.sha256` pins every preset file in standard GNU `sha256sum` format
+(POSIX relative paths, canonical UTF-8 byte order; excludes `validation/`).
+Raw preset bytes are preserved across OSes by `.gitattributes` (`-text`) so
+Windows `core.autocrlf` never breaks hashes.
+
+### Verify
 
 ```bash
-find milkdrop isf shadertoy -type f -print0 | sort -z | xargs -0 sha256sum > validation/manifest.sha256
+# Strict two-way check (hashes + sort order + unlisted/extra files; works on Linux, macOS, Windows):
+python3 validation/manifest.py verify
+
+# Standard hash-only verification:
+sha256sum -c validation/manifest.sha256          # Linux / Git Bash
+shasum -a 256 -c validation/manifest.sha256      # macOS
+```
+
+### Regenerate
+
+```bash
+# Cross-platform deterministic generator:
+python3 validation/manifest.py generate
+
+# Equivalent POSIX shell one-liner (note LC_ALL=C for locale-independent sorting):
+find isf milkdrop shadertoy -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > validation/manifest.sha256
 ```

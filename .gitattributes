@@ -1,0 +1,11 @@
+# Preserve exact raw bytes of every preset across Linux, macOS, and Windows so
+# `core.autocrlf` never alters line endings or breaks validation/manifest.sha256.
+milkdrop/** -text
+isf/** -text
+shadertoy/** -text
+
+# Keep manifest, baselines, scripts, and docs normalized to LF.
+validation/manifest.sha256 text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
