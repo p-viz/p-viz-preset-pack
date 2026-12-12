@@ -50,6 +50,14 @@ Regression baselines and a content manifest live in [`validation/`](validation/)
 
 ---
 
+## Support
+
+If you enjoy the **p-viz** ecosystem and would like to support ongoing development:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W8X72CBCCI)
+
+---
+
 ## License & Attribution
 
 This repository is distributed under the [MIT License](LICENSE).
